@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Socket App</title>
+</head>
+<body>
+    <h1>Web Socket App</h1>
+    <input type="text" id="messageInput" placeholder="Type a message...">
+    <button id="sendButton">Send</button>
+    </br>
+    </br>
+    <div id="messages"></div>
+
+    <script>
+        const socket = new WebSocket('ws://localhost:3000');
+
+        socket.onopen = () => {
+            console.log('Connected to the WebSocket server');
+            socket.send('Hello, Server!');
+        };
+
+        socket.onmessage = (event) => {
+            const messages = document.getElementById('messages');
+            const messageElement = document.createElement('div');
+            messageElement.textContent = `Server: ${event.data}`;
+            messages.appendChild(messageElement);
+        };
+
+        document.getElementById('sendButton').addEventListener('click', () => {
+            const messageInput = document.getElementById('messageInput');
+            socket.send(messageInput.value);
+            const userMessage = document.createElement('div');
+            userMessage.textContent = `You: ${messageInput.value}`;
+            messages.appendChild(userMessage);
+            messageInput.value = '';
+        });
+    </script>
+</body>
+</html>
